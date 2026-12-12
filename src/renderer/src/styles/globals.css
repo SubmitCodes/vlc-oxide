@@ -1,0 +1,289 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+@theme {
+	--color-chrome: hsl(var(--surface-chrome));
+	--color-inset: hsl(var(--surface-inset));
+	--color-canvas: hsl(var(--surface-canvas));
+	--color-float: hsl(var(--surface-float));
+	--color-raised: hsl(var(--surface-raised));
+	--color-divider: hsl(var(--divider));
+
+	--color-strong: hsl(var(--text-strong));
+	--color-body: hsl(var(--text-body));
+	--color-faint: hsl(var(--text-faint));
+
+	--color-brand: hsl(var(--brand));
+	--color-brand-hover: hsl(var(--brand-hover));
+	--color-brand-press: hsl(var(--brand-press));
+	--color-brand-text: hsl(var(--brand-text));
+	--color-brand-wash: hsl(var(--brand) / 0.16);
+
+	--color-ok: hsl(var(--ok));
+	--color-ok-text: hsl(var(--ok-text));
+	--color-warn: hsl(var(--warn));
+	--color-warn-text: hsl(var(--warn-text));
+	--color-danger: hsl(var(--danger));
+	--color-danger-text: hsl(var(--danger-text));
+	--color-danger-wash: hsl(var(--danger) / 0.14);
+
+	/* shadcn names, kept as aliases onto the ladder above so components migrate incrementally */
+	--color-background: hsl(var(--background));
+	--color-foreground: hsl(var(--foreground));
+	--color-card: hsl(var(--card));
+	--color-muted-foreground: hsl(var(--muted-foreground));
+
+	--radius-xs: 4px;
+	--radius-sm: 6px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-pill: 999px;
+
+	--ease-out-soft: var(--ease-out);
+
+	--font-sans: "Inter Variable", sans-serif;
+}
+
+@layer base {
+	:root {
+		/* Surfaces. Chrome is darkest, canvas is the lightest large plane, cards recess below it. */
+		--surface-chrome: 0 0% 0%;
+		--surface-inset: 234 14% 12%;
+		--surface-card: 234 12% 17%;
+		--surface-canvas: 234 10% 21%;
+		--surface-float: 234 9% 25%;
+		--surface-raised: 234 8% 30%;
+		--divider: 234 8% 27%;
+
+		--text-strong: 228 14% 96%;
+		--text-body: 228 9% 88%;
+		--text-muted: 228 8% 64%;
+		--text-faint: 228 7% 50%;
+
+		/* Blurple is a fill, Light Blurple is the text: --brand as a label measures 2.84:1. */
+		--brand: 235 86% 65%;
+		--brand-hover: 235 51% 52%;
+		--brand-press: 235 47% 44%;
+		--brand-text: 234 100% 94%;
+
+		--ok: 145 65% 39%;
+		--ok-text: 145 52% 58%;
+		--warn: 38 87% 57%;
+		--warn-text: 38 90% 68%;
+		--danger: 359 71% 54%;
+		--danger-text: 359 90% 76%;
+
+		--background: var(--surface-canvas);
+		--foreground: var(--text-body);
+		--card: var(--surface-card);
+		--muted-foreground: var(--text-muted);
+
+		/* Damped harmonic oscillator sampled to settling, so springs need no runtime library. */
+		--spring-press: linear(
+			0,
+			0.0704,
+			0.2145,
+			0.3719,
+			0.5156,
+			0.6358,
+			0.7313,
+			0.8046,
+			0.8595,
+			0.9,
+			0.9293,
+			0.9504,
+			0.9654,
+			0.976,
+			0.9834,
+			0.9886,
+			0.9921,
+			0.9946,
+			0.9963
+		);
+		--spring-press-duration: 130ms;
+		--spring-enter: linear(
+			0,
+			0.0238,
+			0.0828,
+			0.1623,
+			0.2517,
+			0.3436,
+			0.4331,
+			0.5171,
+			0.5936,
+			0.662,
+			0.7218,
+			0.7735,
+			0.8175,
+			0.8544,
+			0.8852,
+			0.9105,
+			0.931,
+			0.9476,
+			0.9608,
+			0.9712,
+			0.9793,
+			0.9856,
+			0.9903,
+			0.9939,
+			0.9965
+		);
+		--spring-enter-duration: 201ms;
+		--spring-bounce: linear(
+			0,
+			0.0484,
+			0.1655,
+			0.3166,
+			0.4759,
+			0.6263,
+			0.7572,
+			0.8639,
+			0.9451,
+			1.0026,
+			1.0395,
+			1.0599,
+			1.0676,
+			1.0665,
+			1.0598,
+			1.0501,
+			1.0393,
+			1.0287,
+			1.0193,
+			1.0115,
+			1.0054,
+			1.001,
+			0.998,
+			0.9963,
+			0.9955,
+			0.9954,
+			0.9957,
+			0.9964,
+			0.9971
+		);
+		--spring-bounce-duration: 351ms;
+		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+		--dur-tint: 120ms;
+	}
+
+	/* The document never scrolls. Scrolling is a property of a leaf region. */
+	html,
+	body,
+	#root {
+		block-size: 100%;
+		overflow: hidden;
+	}
+
+	body {
+		@apply bg-background text-foreground font-sans antialiased;
+		font-size: 14px;
+		font-optical-sizing: auto;
+		/* A native window does not let you drag a selection across its chrome.
+		   Values worth copying opt back in with `select-text`. */
+		user-select: none;
+	}
+
+	/* A field is text the user owns, so caret, drag and double click keep working. */
+	input,
+	textarea {
+		user-select: text;
+	}
+}
+
+@layer components {
+	.type-eyebrow {
+		font-size: 11px;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.type-caption {
+		font-size: 12px;
+		font-weight: 400;
+		line-height: 1.4;
+	}
+
+	.type-body {
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+
+	.type-label {
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.type-hero {
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+	}
+
+	/* Window dragging is handled natively by Tauri v2's data-tauri-drag-region attribute. */
+}
+
+/* A scrollbar inside a region is a different object from one down the edge of the window. */
+@utility scroll-region {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-gutter: stable;
+	scrollbar-width: thin;
+	scrollbar-color: hsl(var(--surface-raised)) transparent;
+
+	&::-webkit-scrollbar {
+		width: 10px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background-color: hsl(var(--surface-raised));
+		border-radius: 5px;
+	}
+
+	&::-webkit-scrollbar-thumb:hover {
+		background-color: hsl(var(--text-faint));
+	}
+}
+
+@utility focus-discord {
+	@apply outline-none focus-visible:ring-2 focus-visible:ring-brand-text focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Reduced motion means fewer and gentler, not zero: movement goes, tinting stays. */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--spring-press: var(--ease-out);
+		--spring-press-duration: 0ms;
+		--spring-enter: var(--ease-out);
+		--spring-enter-duration: 0ms;
+		--spring-bounce: var(--ease-out);
+		--spring-bounce-duration: 0ms;
+	}
+
+	/* Tailwind v4 compiles scale-*, translate-* and rotate-* to the standalone
+	   scale, translate and rotate properties, which transform: none does not reach. */
+	.onboarding-step,
+	.update-pill,
+	.button {
+		transform: none !important;
+		scale: none !important;
+		translate: none !important;
+		rotate: none !important;
+	}
+
+	.spinner {
+		animation: none !important;
+	}
+}
+
+/* The one looping animation in the app should not burn GPU while nobody is looking. */
+:root[data-window-idle] .spinner {
+	animation-play-state: paused;
+}

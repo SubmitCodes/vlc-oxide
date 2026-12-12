@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release-portable/
+src-tauri/target/
+*.log
+*.log.[0-9]*
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Optional third-party Chromaprint binary (fpcalc); fetched during release builds
+src-tauri/resources/bin/**/*.exe
+src-tauri/resources/bin/**/fpcalc

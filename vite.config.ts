@@ -1,0 +1,25 @@
+import { resolve } from "node:path"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+export default defineConfig({
+	plugins: [react(), tailwindcss()],
+	clearScreen: false,
+	server: {
+		port: 1420,
+		strictPort: true,
+	},
+	resolve: {
+		alias: {
+			"@renderer": resolve(__dirname, "src/renderer/src"),
+			"@shared": resolve(__dirname, "src/shared"),
+		},
+	},
+	build: {
+		outDir: "dist",
+		target: ["es2022", "chrome105"],
+		minify: true,
+		sourcemap: false,
+	},
+})

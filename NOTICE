@@ -1,0 +1,17 @@
+VLC Oxide
+Copyright (C) 2026 SubmitCodes
+
+This project is an unofficial Rust + Tauri v2 port derived from:
+  VLC Discord RP (https://github.com/valentin-marquez/vlc-rpc)
+  Copyright (C) Valentin Marquez
+
+Licensed under the GNU Affero General Public License v3.0 only (AGPL-3.0-only).
+See the LICENSE file in this repository for the full license text.
+
+Summary of modifications from upstream vlc-rpc (v5.1.0):
+- Replaced the Electron main process with a native Rust + Tauri v2 backend
+  (Discord named-pipe/socket IPC, VLC HTTP client and vlcrc parser/writer,
+  metadata resolvers, cover uploader, overrides store, tray, updater, and
+  destroy-on-minimize window lifecycle).
+- Reused the React + Tailwind renderer and shared TypeScript types from
+  valentin-marquez/vlc-rpc, bridged to Rust via Tauri v2 invoke/event IPC.
